@@ -16,11 +16,12 @@ static void menu()
         "E - Even Of List \n" +
         "T - Total sum of numbers \n" +
         "SW - swap between numbers \n" +
+        "CH - Change between number \n" +
         "q - quit");
 }
 
 List<int> myArr = new List<int> { 1, 2, 3 };
-static void ArrSwap(List<int> myArr)
+static void ArrChange(List<int> myArr)
 {
     Console.WriteLine("Please enter the old number you need to change:");
     int oldNum = Convert.ToInt32(Console.ReadLine());
@@ -79,7 +80,54 @@ static void ArrSwap(List<int> myArr)
     #endregion
 }
 
+static (int , int ) ArrSwap (int x , int y)
+{
+int temp = x;
+     x = y;
+    y = temp;
+    
+    return (x, y);
+}
 
+
+void SwapArr ()
+{
+    int index1 = -1;
+    int index2 = -1;
+    int o = 0;
+    Console.WriteLine("please enter value1");
+    int value1 = Convert.ToInt32(Console.ReadLine());
+    Console.WriteLine("please enter value1");
+    int value2 = Convert.ToInt32(Console.ReadLine());
+    int found = 0;
+    while (true)
+    {
+        if (myArr[o] == value1)
+        {
+            found += 1;
+            index1 = o;
+        }
+        else if (myArr[o] == value2)
+        { found += 1; index2 = o; }
+        if (found == 2)
+        {
+            (myArr[index1], myArr[index2]) = ArrSwap(myArr[index1], myArr[index2]);
+
+            break;
+        }
+        if (o == myArr.Count - 1)
+        {
+            Console.WriteLine("invalid data");
+            break;
+        }
+        o++;
+    }
+    Console.Write("[ ");
+    Console.WriteLine($"{myArr[o]}");
+    Console.Write(" ]");
+
+
+}
 
 
 
@@ -120,11 +168,17 @@ while (!shallExit)
             break;
             menu();
 
+        case "ch":
+        case "CH":
+
+            ArrChange(myArr);
+
+            break;
+            menu();
         case "sw":
         case "SW":
-
-            ArrSwap(myArr);
-
+            SwapArr();
+            
             break;
             menu();
 
